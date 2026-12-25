@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.cache/
+playwright-report/
+test-results/
+public/download/releases.json
+public/pypi/packages.json
+public/pypi/simple/

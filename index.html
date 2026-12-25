@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="CPython, uv, and Python packages for OpenHarmony." />
+    <meta name="theme-color" content="#F6F8F7" />
+    <title>ohos-python · Python for OpenHarmony</title>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <script>
+      (() => {
+        let locale = "en";
+        try {
+          const saved = localStorage.getItem("ohos-python-locale");
+          if (["en", "zh-CN"].includes(saved)) locale = saved;
+          else if (navigator.languages.some((language) => language.toLowerCase().startsWith("zh")))
+            locale = "zh-CN";
+        } catch {
+          if (navigator.language.toLowerCase().startsWith("zh")) locale = "zh-CN";
+        }
+        document.documentElement.lang = locale;
+        let theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        try {
+          const saved = localStorage.getItem("theme");
+          if (["light", "dark"].includes(saved)) theme = saved;
+        } catch {}
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <script type="module" src="/src/main.mjs"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript
+      ><p>
+        <a href="/download/">Download Python</a> · <a href="/pypi/simple/">Python package index</a>
+      </p></noscript
+    >
+  </body>
+</html>

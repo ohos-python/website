@@ -1,0 +1,26 @@
+{
+  "name": "ohos-python-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "check": "vp check",
+    "test": "vp test",
+    "sync": "node scripts/sync-releases.mjs && node scripts/sync-pypi.mjs",
+    "sync-releases": "node scripts/sync-releases.mjs",
+    "sync-pypi": "node scripts/sync-pypi.mjs",
+    "build": "vp build",
+    "preview": "vp preview --port 4173 --strictPort --host 0.0.0.0",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@heroicons/vue": "2.2.0",
+    "vue": "3.6.0-rc.13"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "@vitejs/plugin-vue": "6.0.10",
+    "vite-plus": "1.4.0"
+  },
+  "packageManager": "pnpm@12.15.0"
+}

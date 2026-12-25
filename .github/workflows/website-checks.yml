@@ -1,0 +1,59 @@
+name: Website checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v5
+        with:
+          version: "12.15.0"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - id: date
+        run: echo "date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v5
+        with:
+          path: .cache/pypi
+          key: ${{ runner.os }}-pypi-simple-${{ steps.date.outputs.date }}
+      - run: pnpm run check
+      - run: pnpm test
+      - run: pnpm run sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build site
+        run: pnpm run build
+        env:
+          SITE_ORIGIN: https://ohos-python.com
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
+      - run: pnpm run test:e2e
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: website-browser-results
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+      - uses: actions/upload-artifact@v7
+        with:
+          name: website-dist
+          path: dist
+          retention-days: 7
